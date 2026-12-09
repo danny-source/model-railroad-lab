@@ -1,0 +1,76 @@
+使用者地址 1（A10..A0 = 4）
+    [notifyDccMsg] 封包 3 位元組：81 F9 78 
+    [notifyDccAccTurnoutOutput] 輸出地址 1、方向 1、輸出 開
+    [notifyDccMsg] 封包 3 位元組：81 F9 78 
+    [notifyDccAccTurnoutOutput] 輸出地址 1、方向 1、輸出 開
+使用者地址 2（A10..A0 = 5）
+    [notifyDccMsg] 封包 3 位元組：81 FB 7A 
+    [notifyDccAccTurnoutOutput] 輸出地址 2、方向 1、輸出 開
+    [notifyDccMsg] 封包 3 位元組：81 FB 7A 
+    [notifyDccAccTurnoutOutput] 輸出地址 2、方向 1、輸出 開
+使用者地址 4（A10..A0 = 7）
+    [notifyDccMsg] 封包 3 位元組：81 FF 7E 
+    [notifyDccAccTurnoutOutput] 輸出地址 4、方向 1、輸出 開
+    [notifyDccMsg] 封包 3 位元組：81 FF 7E 
+    [notifyDccAccTurnoutOutput] 輸出地址 4、方向 1、輸出 開
+使用者地址 5（A10..A0 = 8）
+    [notifyDccMsg] 封包 3 位元組：82 F9 7B 
+    [notifyDccAccTurnoutOutput] 輸出地址 5、方向 1、輸出 開
+    [notifyDccMsg] 封包 3 位元組：82 F9 7B 
+    [notifyDccAccTurnoutOutput] 輸出地址 5、方向 1、輸出 開
+使用者地址 100（A10..A0 = 103）
+    [notifyDccMsg] 封包 3 位元組：99 FF 66 
+    [notifyDccAccTurnoutOutput] 輸出地址 100、方向 1、輸出 開
+    [notifyDccMsg] 封包 3 位元組：99 FF 66 
+    [notifyDccAccTurnoutOutput] 輸出地址 100、方向 1、輸出 開
+使用者地址 2044（A10..A0 = 2047）
+    [notifyDccMsg] 封包 3 位元組：BF 8F 30 
+    [notifyDccAccTurnoutOutput] 輸出地址 2044、方向 1、輸出 開
+    [notifyDccMsg] 封包 3 位元組：BF 8F 30 
+    [notifyDccAccTurnoutOutput] 輸出地址 2044、方向 1、輸出 開
+使用者地址 2045（A10..A0 = 0）
+    [notifyDccMsg] 封包 3 位元組：80 F9 79 
+    [notifyDccAccTurnoutOutput] 輸出地址 65533、方向 1、輸出 開
+    [notifyDccMsg] 封包 3 位元組：80 F9 79 
+    [notifyDccAccTurnoutOutput] 輸出地址 65533、方向 1、輸出 開
+使用者地址 2048（A10..A0 = 3）
+    [notifyDccMsg] 封包 3 位元組：80 FF 7F 
+    [notifyDccAccTurnoutOutput] 輸出地址 0、方向 1、輸出 開
+    [notifyDccMsg] 封包 3 位元組：80 FF 7F 
+    [notifyDccAccTurnoutOutput] 輸出地址 0、方向 1、輸出 開
+使用者地址 5、整個波形反相
+    [notifyDccMsg] 封包 3 位元組：82 F9 7B 
+    [notifyDccAccTurnoutOutput] 輸出地址 5、方向 1、輸出 開
+    [notifyDccMsg] 封包 3 位元組：82 F9 7B 
+    [notifyDccAccTurnoutOutput] 輸出地址 5、方向 1、輸出 開
+使用者地址 5、DCC-EX 的 0 位元（116µs）
+    [notifyDccMsg] 封包 3 位元組：82 F9 7B 
+    [notifyDccAccTurnoutOutput] 輸出地址 5、方向 1、輸出 開
+    [notifyDccMsg] 封包 3 位元組：82 F9 7B 
+    [notifyDccAccTurnoutOutput] 輸出地址 5、方向 1、輸出 開
+使用者地址 5、一個位元被干擾翻轉
+    （沒有任何回呼）
+使用者地址 5、1 的半位元拉長到 76µs
+    （沒有任何回呼）
+
+(改成車上解碼器模式)
+S-9.2 Figure 1：機車 55、前進、28 階第 6 階
+    [notifyDccMsg] 封包 3 位元組：37 74 43 
+    [notifyDccSpeed] 地址 55（短）速度 7、前進、29 階
+    [notifyDccMsg] 封包 3 位元組：37 74 43 
+    [notifyDccSpeed] 地址 55（短）速度 7、前進、29 階
+長地址 1234、128 階、前進、速度值 60
+    [notifyDccMsg] 封包 5 位元組：C4 D2 3F BC 95 
+    [notifyDccSpeed] 地址 1234（長）速度 60、前進、127 階
+    [notifyDccMsg] 封包 5 位元組：C4 D2 3F BC 95 
+    [notifyDccSpeed] 地址 1234（長）速度 60、前進、127 階
+短地址 3、128 階、速度位元組 U0000000（DCC：停車）
+    [notifyDccMsg] 封包 4 位元組：03 3F 80 BC 
+    [notifyDccSpeed] 地址 3（短）速度 1、前進、127 階
+    [notifyDccMsg] 封包 4 位元組：03 3F 80 BC 
+    [notifyDccSpeed] 地址 3（短）速度 1、前進、127 階
+短地址 3、128 階、速度位元組 U0000001（DCC：緊急停車）
+    [notifyDccMsg] 封包 4 位元組：03 3F 81 BD 
+    [notifyDccSpeed] 地址 3（短）速度 0、前進、127 階
+    [notifyDccMsg] 封包 4 位元組：03 3F 81 BD 
+    [notifyDccSpeed] 地址 3（短）速度 0、前進、127 階

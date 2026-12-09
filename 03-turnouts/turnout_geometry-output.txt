@@ -1,0 +1,53 @@
+== 岔心角度公式 vs NMRA RP-12.31（HO）
+4 到 20 號共 17 個，公式和表格最大差 0.0004 度
+
+== 導曲線半徑：簡化成一整段圓弧 vs RP-12.31（HO，mm）
+  號數      岔心角      簡化模型  RP-12.31     比例
+  #4   14.25°      536       354   0.66
+  #5   11.42°      832       589   0.71
+  #6    9.53°     1195       899   0.75
+  #8    7.15°     2118      1536   0.73
+ #10    5.72°     3305      2476   0.75
+ #12    4.77°     4756      3511   0.74
+
+== 軌條 Code：高度 = Code / 1000 吋（NMRA RP-15.1 表 1），最接近的實物鋼軌（表 2）
+  HO Code 100 0.100 吋 = 2.54mm  比表中最重的 PRR 155 磅（0.092 吋）還高
+  HO Code 83  0.083 吋 = 2.11mm  約等於 AREA 140 磅（0.084 吋）
+  HO Code 70  0.070 吋 = 1.78mm  約等於 AREA 100 磅（0.069 吋）
+  HO Code 55  0.055 吋 = 1.40mm  約等於 ASCE 75 磅（0.055 吋）
+  N  Code 80  0.080 吋 = 2.03mm  比表中最重的 PRR 155 磅（0.050 吋）還高
+  N  Code 55  0.055 吋 = 1.40mm  比表中最重的 PRR 155 磅（0.050 吋）還高
+  N  Code 40  0.040 吋 = 1.02mm  約等於 AREA 115 磅（0.041 吋）
+
+== HO-Peco-Code83.xtp
+  PECO Code 83 #5 Left Hand Turnout SL-8352/SLE-8352          11.40°  相當 # 5.0  最小半徑    675mm
+  PECO Code 83 #6 Left Hand Turnout SL-8362/SLE-8362           9.50°  相當 # 6.0  最小半徑    785mm
+  PECO Code 83 #8 Left Hand Turnout SL-8382/SLE-8382           7.15°  相當 # 8.0  最小半徑   1638mm
+
+== HO-Atlas Code 100 Track.xtp
+  Atlas #4 Mark IV/V Left 281/391                             12.50°  相當 # 4.6  最小半徑    659mm
+  Atlas #6 Mark IV/V Left 283/393                              9.50°  相當 # 6.0  最小半徑   1032mm
+  Atlas #8 Mark IV Left 285                                    7.18°  相當 # 8.0  最小半徑   1463mm
+  Atlas Left Snap Switch 850                                  20.00°  相當 # 2.8  最小半徑    457mm
+  Atlas Left Snap Switch 850/15                               15.00°  相當 # 3.8  最小半徑    457mm
+
+== HO-Marklin C-Track.xtp
+  Märklin C-Track Left Turnout 188.3mm R2=437.5mm 24.3° 2461  24.30°  相當 # 2.3  最小半徑    361mm
+  Märklin C-Track Left Turnout 236.1mm R=1114.6mm 12.1° 2471  12.10°  相當 # 4.7  最小半徑   1114mm
+
+== N-Kato Track and Structures.xtp
+  Kato Unitrack Turnout 150-L 20-241                          45.00°  相當 # 1.2  最小半徑    150mm
+  Kato Unitrack Turnout 4-L 20-220                            15.00°  相當 # 3.8  最小半徑    479mm
+  Kato Unitrack Turnout 6-L 20-202                            15.00°  相當 # 3.8  最小半徑    718mm
+
+== N-Tomix Track.xtp
+  Tomix Fine Track Turnout 541mm-L15 (manual) 1210            15.00°  相當 # 3.8  最小半徑    541mm
+  Tomix Fine Track Turnout 541mm-L15 (elec) 1242/82           15.00°  相當 # 3.8  最小半徑    541mm
+  Tomix Fine Track Turnout 280mm-L30 (elec) 1244              30.00°  相當 # 1.9  最小半徑    280mm
+  Tomix Fine Track Mini-Turnout 140mm-L30 1232                30.00°  相當 # 1.9  最小半徑    140mm
+
+== N-PecoCode55Finescale.xtp
+  Peco-55 Small Left SL-E392F                                 10.00°  相當 # 5.7  最小半徑    460mm
+  Peco-55 Medium Left SL-E396F                                10.00°  相當 # 5.7  最小半徑    604mm
+  Peco-55 Large Left SL-E389F                                 10.00°  相當 # 5.7  最小半徑    770mm
+

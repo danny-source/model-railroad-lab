@@ -1,0 +1,10 @@
+# 2026-12-09，arduino-cli 1.6.0、arduino:avr 1.8.8、板子 arduino:avr:mega、DCC-EX v5.6.6-Prod
+== 1. 沒有 myAutomation.h（不啟用 EXRAIL）
+Sketch uses 97204 bytes (38%) of program storage space. Maximum is 253952 bytes.
+Global variables use 1561 bytes (19%) of dynamic memory, leaving 6631 bytes for local variables. Maximum is 8192 bytes.
+== 2. myAutomation.h 只有 DONE（啟用 EXRAIL 引擎，沒有腳本）
+Sketch uses 108423 bytes (42%) of program storage space. Maximum is 253952 bytes.
+Global variables use 1845 bytes (22%) of dynamic memory, leaving 6347 bytes for local variables. Maximum is 8192 bytes.
+== 3. 官方兩列車範例（本目錄的 myAutomation.h）
+Sketch uses 108558 bytes (42%) of program storage space. Maximum is 253952 bytes.
+Global variables use 1845 bytes (22%) of dynamic memory, leaving 6347 bytes for local variables. Maximum is 8192 bytes.

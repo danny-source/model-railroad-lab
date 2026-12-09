@@ -1,0 +1,49 @@
+
+== LocoNet（16.66 kbaud、CSMA/CD）
+  OPC_GPON 全區通電：83 7C（opcode 第 6、5 位元說長度 2 bytes，實際 2；全部 XOR = FF）
+  OPC_LOCO_ADR 要求 3 號車：BF 00 03 43（opcode 第 6、5 位元說長度 4 bytes，實際 4；全部 XOR = FF）
+  OPC_LOCO_ADR 要求 1234 號車：BF 09 52 1B（opcode 第 6、5 位元說長度 4 bytes，實際 4；全部 XOR = FF）
+  OPC_SW_REQ 道岔 A=0x123、DIR=1、ON=1：B0 23 32 5E（opcode 第 6、5 位元說長度 4 bytes，實際 4；全部 XOR = FF）
+  OPC_INPUT_REP 感測器 A=0x123、I=1、L=1：B2 23 72 1C（opcode 第 6、5 位元說長度 4 bytes，實際 4；全部 XOR = FF）
+  除了 opcode，其他位元組最高位都是 0，所以收到最高位是 1 的位元組就是新訊息的開頭
+  每位元 60µs，每位元組 10 位元 = 600µs；4 bytes 訊息 2.4ms
+  搶線前要等：CD 退避 20 位元 = 1.2ms；主機以外再加 6 位元 = 360µs；第一次送再加優先延遲最多 20 位元 = 1.2ms
+  感測器類裝置的初始優先延遲可設 6 以下（說明書原文），最多要等 1.92ms 才開始送
+
+== XpressNet（RS-485、62.5 kbaud、9 位元資料）
+  BC Alles An：60 61 01 60（規格 2.4：60 61 01 60）→ 一致
+  BC Alles Aus：60 61 00 61（規格 2.4：60 61 00 61）→ 一致
+  Normale Anfrage（P10A AAAA）各地址的呼叫位元組：
+   1:41  2:42  3:C3  4:44  5:C5  7:47  31:5F
+  每位元組 1 起始 + 9 資料 + 1 停止 = 11 位元，176µs
+  被呼叫的裝置要在 40–100µs 內開始回答；同一裝置兩次被呼叫的間隔 400µs–500ms（規格 1.3）
+
+== s88-N（移位暫存器）
+  3 個 16 輸入模組，第 1 個模組第 3 號、第 3 個模組第 16 號有車 → 讀到第 [3, 48] 個位元
+  （本站的通用移位暫存器模型；每個模組內輸入的先後順序要看產品說明）
+   1 個模組 × 16 位元 × 最短時脈週期 30µs =  0.48ms（不含 LOAD、RESET）
+   4 個模組 × 16 位元 × 最短時脈週期 30µs =  1.92ms（不含 LOAD、RESET）
+  10 個模組 × 16 位元 × 最短時脈週期 30µs =  4.80ms（不含 LOAD、RESET）
+  32 個模組 × 16 位元 × 最短時脈週期 30µs = 15.36ms（不含 LOAD、RESET）
+  s88-N 規定：t_cycle > 30µs、t_high > 15µs、t_low > 15µs；模組輸出 1µs < t_pd < 14µs
+
+== BiDiB 序列封包（bidib.org 範例資料）
+  主機 MSG_SYS_GET_MAGIC：FE 03 00 00 01 D6 FE（範例：FE 03 00 00 01 D6 FE）→ 一致
+  節點 MSG_SYS_MAGIC（資料 FE AF）：FE 05 00 00 81 FD DE AF 89 FE（範例：FE 05 00 00 81 FD DE AF 89 FE）→ 一致
+  解回：05 00 00 81 FE AF，CRC 檢查 通過；資料裡的 FE 被換成 FD DE
+  CRC 多項式 x^8 + x^5 + x^4 + 1，和第 15 課 DCC-A 的 CRC 相同
+
+== LCC／OpenLCB on CAN（125 kbit/s、29 位元 ID）
+  S-9.7.2.1 的例子 [195B4sss]，sss 取 123：0x195B4123
+    保留位 1、Frame Type 1（1 = OpenLCB 訊息）、Content 0x15B4、來源別名 0x123
+    Content 低 12 位元 0x5B4 = Producer/Consumer Event Report 的 MTI 0x05B4（S-9.7.3.1）
+    資料 01.01.00.00.00.00.02.01 = 保留事件「Duplicate Node ID Detected」（S-9.7.0.4）
+  上線程序（Node ID 0A.0B.0C.0D.0E.0F、暫定別名 0xABC，都是示範值；0A 開頭的範圍沒有分配）：
+    CID7：0x170A0ABC（Node ID 第 36–47 位元）
+    CID6：0x16B0CABC（Node ID 第 24–35 位元）
+    CID5：0x150D0ABC（Node ID 第 12–23 位元）
+    CID4：0x14E0FABC（Node ID 第 0–11 位元）
+    等至少 200ms
+    RID：0x10700ABC
+    AMD：0x10701ABC + 6 bytes Node ID → 進入 Permitted 狀態
+  事件 ID 8 bytes，前 6 bytes 通常是產生事件那個節點的 Node ID

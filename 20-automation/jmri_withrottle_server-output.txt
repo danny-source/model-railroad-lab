@@ -1,0 +1,8 @@
+# JMRI 5.16 WiThrottle 伺服器端（jmri_withrottle_server.py），2026-12-09 在實驗虛擬機執行
+JMRI 5.16+R909e15189e，節流器管理員：DebugThrottleManager
+WiThrottle 埠 12090，心跳逾時 10 秒
+[  0.17s] 伺服器已啟動，等待連線
+WiThrottleServer ERROR Attempting to use WiFiConsisting, but no Command Station available
+[ 19.48s] 3 號車 SpeedSetting：0.0 → 0.396825432777
+[ 46.42s] 3 號車 SpeedSetting：0.396825432777 → -1.0
+DeviceServer-1 ERROR readLine failure limit exceeded, ending thread run loop for device 'Python 手控器'

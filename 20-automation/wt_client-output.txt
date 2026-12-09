@@ -1,0 +1,27 @@
+# wt_client.py 手控器端，同一次執行（兩邊計時起點不同：伺服器先啟動約 17.5 秒）
+[  0.01s] 送出 NPython 手控器
+[  0.01s] 送出 HUlesson20-demo
+[  0.01s] 收到 VN2.0
+[  0.01s] 收到 HTJMRI
+[  0.01s] 收到 HtJMRI 5.16.0 My JMRI Railroad
+[  0.24s] 收到 RL0
+[  0.29s] 收到 PTT]\[Turnouts}|{Turnout]\[Closed}|{2]\[Thrown}|{4]\[Unknown}|{1]\[Inconsistent}|{8
+[  0.29s] 收到 PRT]\[Routes}|{Route]\[Active}|{2]\[Inactive}|{4]\[Unknown}|{0]\[Inconsistent}|{8]\[Unknow
+[  0.35s] 收到 PFT1796771064<;>1.0
+[  0.36s] 收到 PW12080
+[  0.36s] 收到 *10
+[  1.01s] 送出 M0+L3<;>L3
+[  1.05s] 收到 M0+L3<;>
+[  1.05s] 收到 M0AL3<;>V0
+[  1.05s] 收到 M0AL3<;>R1
+[  1.05s] 收到 M0AL3<;>s1
+[  2.01s] 送出 *+
+[  2.01s] 送出 M0AL3<;>R1
+[  2.01s] 送出 M0AL3<;>V50
+[  6.01s] 送出 *
+[ 10.01s] 送出 *
+[ 14.01s] 送出 *
+[ 14.01s] ---- 模擬手機斷訊：之後不再送任何東西 ----
+[ 29.02s] 收到 M0AL3<;>V-126
+[ 36.43s] 收到 PFT1796771100<;>1.0
+[ 39.01s] 結束（最後一次送出在 14.01s）

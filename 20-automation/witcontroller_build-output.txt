@@ -1,0 +1,9 @@
+# 2026-12-09，板子 esp32:esp32:lolin32-lite（WeMos LOLIN32 Lite，README 建議的板子）
+核心：esp32:esp32 4.0.0
+函式庫（名稱、安裝版本、最新版本）：
+Ai Esp32 Rotary Encoder 1.6          1.7.0        user     E
+Keypad                  3.1.1        -            user     -
+U8g2                    2.36.19      -            user     -
+WiThrottleProtocol      1.1.27       -            user     -
+Sketch uses 1175803 bytes (89%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 105908 bytes (32%) of dynamic memory, leaving 221772 bytes for local variables. Maximum is 327680 bytes.

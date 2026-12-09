@@ -1,0 +1,14 @@
+== JMRI 5.16+R909e15189e 扳道岔 LT292（LocoNet 位址欄 = 編號 - 1 = 291 = 0x123）==
+指令 CLOSED（直線）：
+  約    2 ms 送出 B0 23 32 5E   檢查碼 OK
+  約  110 ms 送出 B0 23 22 4E   檢查碼 OK
+指令 THROWN（分歧）：
+  約    0 ms 送出 B0 23 12 7E   檢查碼 OK
+  約  105 ms 送出 B0 23 02 6E   檢查碼 OK
+
+== 第 16 課那筆 OPC_INPUT_REP：B2 23 72 1C ==
+檢查碼：OK
+JMRI 的感測器名稱：LS584
+收到前：Unknown
+收到後：Active
+再收到 B2 23 62 0C（L 位元 = 0）：Inactive

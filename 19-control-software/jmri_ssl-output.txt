@@ -1,0 +1,17 @@
+JMRI 5.16+R909e15189e，Simple Signal Logic（BlockBossLogic，SINGLEBLOCK 模式）
+
+== 三顯示：列車從左往右開
+  車在第 1 段      區段 ■□□□□  號誌 S1紅 S2綠 S3綠 S4綠 S5綠
+  車在第 2 段      區段 □■□□□  號誌 S1黃 S2紅 S3綠 S4綠 S5綠
+  車在第 3 段      區段 □□■□□  號誌 S1綠 S2黃 S3紅 S4綠 S5綠
+  車在第 4 段      區段 □□□■□  號誌 S1綠 S2綠 S3黃 S4紅 S5綠
+  車在第 5 段      區段 □□□□■  號誌 S1綠 S2綠 S3綠 S4黃 S5紅
+  跨在 3、4 段     區段 □□■■□  號誌 S1綠 S2黃 S3紅 S4紅 S5綠
+  全部沒車         區段 □□□□□  號誌 S1綠 S2綠 S3綠 S4綠 S5綠
+
+== 狀態不明（Sensor UNKNOWN）
+  第 3 段不明      區段 □□?□□  號誌 S1綠 S2黃 S3紅 S4綠 S5綠
+
+== 四顯示（setWatchedSignal1 的 useFlash = true）
+  車在第 5 段      區段 □□□□■  號誌 S1綠 S2綠 S3閃黃 S4黃 S5紅
+  車在第 3 段      區段 □□■□□  號誌 S1閃黃 S2黃 S3紅 S4綠 S5綠

@@ -1,0 +1,33 @@
+# Rocrail Basic 26.12.8（revision 7621，debian12 i64 版）在 Debian 13 VM 上執行，工作資料夾只放 demo/plan.xml；
+# 主機用預設的虛擬主機（Virtual CS）。2026-12-09 執行。
+== 1. 問伺服器有哪些道岔 ==
+[ 1.00s] 送出 <xmlh><xml size="21" name="model"/></xmlh><model cmd="swlist"/>
+收到 13 個道岔，前 3 個：
+   id="sw1" addr1="1" state="turnout"
+   id="sw2" addr1="2" state="straight"
+   id="sw3" addr1="3" state="turnout"
+
+== 2. 軌道通電 ==
+[ 2.51s] 送出 <xmlh><xml size="15" name="sys"/></xmlh><sys cmd="go"/>
+  [ 2.53s] 事件 <state>：power="true"
+
+== 3. 扳道岔 sw2：分歧，再扳回直線 ==
+[ 3.51s] 送出 <xmlh><xml size="28" name="sw"/></xmlh><sw id="sw2" cmd="turnout"/>
+  [ 3.53s] 廣播 <sw>：id="sw2" state="turnout"
+  [ 3.53s] 廣播 <sw>：id="sw2" state="turnout"
+[ 5.01s] 送出 <xmlh><xml size="29" name="sw"/></xmlh><sw id="sw2" cmd="straight"/>
+  [ 5.02s] 廣播 <sw>：id="sw2" state="straight"
+  [ 5.03s] 廣播 <sw>：id="sw2" state="straight"
+
+== 4. 模擬一個感測器被車壓到 ==
+  用示範配置裡的感測器 sb2e
+[ 6.51s] 送出 <xmlh><xml size="28" name="fb"/></xmlh><fb id="sb2e" state="true"/>
+  [ 6.54s] 廣播 <fb>：id="sb2e" state="true"
+[ 7.51s] 送出 <xmlh><xml size="29" name="fb"/></xmlh><fb id="sb2e" state="false"/>
+  [ 7.54s] 廣播 <fb>：id="sb2e" state="false"
+[ 8.51s] 送出 <xmlh><xml size="17" name="sys"/></xmlh><sys cmd="stop"/>
+  [ 8.53s] 斷電後事件 <state>：power="false"
+
+# 另一次執行，印出扳 sw2 後兩則 <sw> 廣播的完整內容：
+<sw id="sw2" state="turnout" operated="11" testing="false"/>
+<sw id="sw2" state="turnout" operated="11" addr1="2" port1="0"/>
