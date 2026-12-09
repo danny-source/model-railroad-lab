@@ -29,6 +29,7 @@ DA2 Dev「鐵道模型」系列教學的實驗程式。每個資料夾對應一�
 | 19 | [`19-control-software/`](19-control-software/) | 電腦控制軟體：JMRI、Rocrail、iTrain、TrainController |
 | 20 | [`20-automation/`](20-automation/) | 自動化與手機手控器：EXRAIL、WiThrottle、Engine Driver、ESP32 手控器 |
 | 21 | [`21-maintenance/`](21-maintenance/) | 維護與故障排除：車會頓、不會動、讀不到 CV 時從哪裡查 |
+| 22 | [`22-taiwan/`](22-taiwan/) | 台灣的鐵道模型：台鐵、高鐵、阿里山三種軌距怎麼縮小 |
 
 ## 授權
 
