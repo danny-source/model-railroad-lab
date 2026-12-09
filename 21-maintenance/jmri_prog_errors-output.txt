@@ -1,0 +1,32 @@
+# 2026-12-09，JMRI 5.16／OpenJDK 21，Debian 13 實驗虛擬機（不接硬體）
+JMRI 5.16+R909e15189e
+
+== 1. 每個錯誤位元，JMRI 顯示的文字（AbstractProgrammer.decodeErrorCode）
+  OK                0x000  OK;
+  UnknownError      0x001  Unknown error (307)
+  NoLocoDetected    0x002  No locomotive detected (301)
+  ProgrammerBusy    0x004  Programmer busy (302)
+  NotImplemented    0x008  Requested operation not implemented in command station (303)
+  UserAborted       0x010  Aborted by user (304)
+  NoAck             0x020  No acknowledge from locomotive (308)
+  ConfirmFailed     0x040  Confirm failed (305)
+  FailedTimeout     0x080  Timeout talking to command station (306)
+  ProgrammingShort  0x100  Short circuit on programming track (309)
+  SequenceError     0x200  Programming Operation Sequence Error (310)
+  CommError         0x400  Communications Error Between PC and command station (311)
+
+DCC-EX 版本判斷：支援讀取起始值 = True
+
+== 2. 讀 CV8，主機回 151（有解碼器、ACK 正常）
+  JMRI 送出：<V 8 0>
+  餵回覆：<v 8 151>
+  0.0 秒後結束：值 151，狀態 0x000（OK;）
+
+== 3. 讀 CV8，主機回 -1（沒收到 ACK：沒放車、車輪髒、解碼器被鎖）
+  JMRI 送出：<V 8 0>
+  餵回覆：<v 8 -1>
+  0.0 秒後結束：值 -1，狀態 0x020（No acknowledge from locomotive (308)）
+
+== 4. 讀 CV8，主機完全沒回應（USB 斷線、主機當機）
+  JMRI 送出：<V 8 0>
+  90.0 秒後結束：值 -1，狀態 0x080（Timeout talking to command station (306)）

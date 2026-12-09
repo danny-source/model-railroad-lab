@@ -28,6 +28,7 @@ DA2 Dev「鐵道模型」系列教學的實驗程式。每個資料夾對應一�
 | 18 | [`18-signals-interlocking/`](18-signals-interlocking/) | 號誌與聯鎖：自動閉塞、進路鎖定、DCC 號誌封包 |
 | 19 | [`19-control-software/`](19-control-software/) | 電腦控制軟體：JMRI、Rocrail、iTrain、TrainController |
 | 20 | [`20-automation/`](20-automation/) | 自動化與手機手控器：EXRAIL、WiThrottle、Engine Driver、ESP32 手控器 |
+| 21 | [`21-maintenance/`](21-maintenance/) | 維護與故障排除：車會頓、不會動、讀不到 CV 時從哪裡查 |
 
 ## 授權
 
